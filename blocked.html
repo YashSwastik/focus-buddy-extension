@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Stay Focused!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f8bbd0, #fce4ec);
+      color: #2c2c2c;
+      text-align: center;
+      padding: 40px 20px;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      padding: 30px 20px;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 26px;
+      color: #c2185b;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 16px;
+      margin: 10px 0;
+      color: #555;
+    }
+
+    #timer {
+      font-size: 24px;
+      font-weight: bold;
+      color: #880e4f;
+      margin: 20px 0;
+    }
+
+    .emoji {
+      font-size: 60px;
+      margin: 20px 0;
+    }
+
+    .quote {
+      font-size: 14px;
+      color: #888;
+      font-style: italic;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="emoji">🚫</div>
+    <h1>Site Blocked</h1>
+    <p>You're in focus mode. Stay strong!</p>
+    <p>⏳ Time remaining:</p>
+    <div id="timer">Loading...</div>
+    <div class="quote">"Discipline is choosing between what you want now and what you want most."</div>
+  </div>
+
+  <script>
+    function updateTimer() {
+      chrome.storage.local.get(["focusEndTime"], (result) => {
+        const end = result.focusEndTime;
+        if (!end) {
+          document.getElementById("timer").innerText = "Not running.";
+          return;
+        }
+
+        function render() {
+          const now = Date.now();
+          const remaining = end - now;
+          const timerEl = document.getElementById("timer");
+
+          if (remaining > 0) {
+            const mins = Math.floor(remaining / 60000);
+            const secs = Math.floor((remaining % 60000) / 1000);
+            const millis = Math.floor((remaining % 1000) / 10);
+
+            timerEl.innerText = `${mins}m ${secs.toString().padStart(2, '0')}s ${millis.toString().padStart(2, '0')}`;
+          } else {
+            timerEl.innerText = "Focus session ended!";
+            clearInterval(interval);
+          }
+        }
+
+        render();
+        const interval = setInterval(render, 100);
+      });
+    }
+
+    updateTimer();
+  </script>
+</body>
+</html>
+

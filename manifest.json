@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Focus Buddy",
+  "version": "1.0",
+  "description": "Blocks distracting websites for a custom time period.",
+  "permissions": ["storage", "tabs", "scripting", "webNavigation"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "128": "icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
